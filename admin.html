@@ -1,0 +1,1161 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <title>Betx Admin Panel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    rel="stylesheet"
+  />
+  <style>
+    /* Custom scrollbar for sidebar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: #888;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: #555;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 font-sans flex h-screen overflow-hidden">
+  <!-- Sidebar -->
+  <aside
+    id="sidebar"
+    class="bg-[#222222] text-white w-64 flex flex-col overflow-y-auto"
+  >
+    <div class="flex items-center justify-center h-16 border-b border-gray-700">
+      <img
+        src="https://storage.googleapis.com/a1aa/image/1cbfdd86-b9c0-4c43-b665-a92697986621.jpg"
+        alt="Logo"
+        class="w-8 h-8 mr-2"
+      />
+      <span class="font-bold text-xl whitespace-nowrap">
+        Bet<span class="text-yellow-400">X</span>
+      </span>
+    </div>
+    <nav class="flex-1 px-4 py-6 space-y-2 text-sm">
+      <a
+        href="#dashboard"
+        class="flex items-center gap-3 px-3 py-2 rounded hover:bg-yellow-600 transition-colors"
+        data-tab="dashboard"
+      >
+        <i class="fas fa-tachometer-alt w-5"></i>
+        Dashboard
+      </a>
+      <a
+        href="#users"
+        class="flex items-center gap-3 px-3 py-2 rounded hover:bg-yellow-600 transition-colors"
+        data-tab="users"
+      >
+        <i class="fas fa-users w-5"></i>
+        Users
+      </a>
+      <a
+        href="#games"
+        class="flex items-center gap-3 px-3 py-2 rounded hover:bg-yellow-600 transition-colors"
+        data-tab="games"
+      >
+        <i class="fas fa-gamepad w-5"></i>
+        Games
+      </a>
+      <a
+        href="#bets"
+        class="flex items-center gap-3 px-3 py-2 rounded hover:bg-yellow-600 transition-colors"
+        data-tab="bets"
+      >
+        <i class="fas fa-chart-line w-5"></i>
+        Bets & Analytics
+      </a>
+      <a
+        href="#payments"
+        class="flex items-center gap-3 px-3 py-2 rounded hover:bg-yellow-600 transition-colors"
+        data-tab="payments"
+      >
+        <i class="fas fa-credit-card w-5"></i>
+        Payment Methods
+      </a>
+      <a
+        href="#agents"
+        class="flex items-center gap-3 px-3 py-2 rounded hover:bg-yellow-600 transition-colors"
+        data-tab="agents"
+      >
+        <i class="fas fa-user-tie w-5"></i>
+        Agents List
+      </a>
+      <a
+        href="#risk"
+        class="flex items-center gap-3 px-3 py-2 rounded hover:bg-yellow-600 transition-colors"
+        data-tab="risk"
+      >
+        <i class="fas fa-shield-alt w-5"></i>
+        Risk Management
+      </a>
+      <a
+        href="#affiliate"
+        class="flex items-center gap-3 px-3 py-2 rounded hover:bg-yellow-600 transition-colors"
+        data-tab="affiliate"
+      >
+        <i class="fas fa-handshake w-5"></i>
+        Affiliate
+      </a>
+      <a
+        href="#referral"
+        class="flex items-center gap-3 px-3 py-2 rounded hover:bg-yellow-600 transition-colors"
+        data-tab="referral"
+      >
+        <i class="fas fa-user-friends w-5"></i>
+        Referral
+      </a>
+      <a
+        href="#promotion"
+        class="flex items-center gap-3 px-3 py-2 rounded hover:bg-yellow-600 transition-colors"
+        data-tab="promotion"
+      >
+        <i class="fas fa-bullhorn w-5"></i>
+        Promotion Builder
+      </a>
+      <a
+        href="#settings"
+        class="flex items-center gap-3 px-3 py-2 rounded hover:bg-yellow-600 transition-colors"
+        data-tab="settings"
+      >
+        <i class="fas fa-cogs w-5"></i>
+        Settings
+      </a>
+      <a
+        href="#support"
+        class="flex items-center gap-3 px-3 py-2 rounded hover:bg-yellow-600 transition-colors"
+        data-tab="support"
+      >
+        <i class="fas fa-headset w-5"></i>
+        Support Tickets
+      </a>
+      <a
+        href="#logs"
+        class="flex items-center gap-3 px-3 py-2 rounded hover:bg-yellow-600 transition-colors"
+        data-tab="logs"
+      >
+        <i class="fas fa-file-alt w-5"></i>
+        Logs
+      </a>
+      <a
+        href="#logout"
+        class="flex items-center gap-3 px-3 py-2 rounded hover:bg-red-600 transition-colors mt-auto cursor-pointer"
+        id="logoutBtn"
+      >
+        <i class="fas fa-sign-out-alt w-5"></i>
+        Logout
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main content -->
+  <div class="flex-1 flex flex-col overflow-hidden">
+    <!-- Header -->
+    <header
+      class="bg-white shadow flex items-center justify-between px-6 h-16 border-b border-gray-300"
+    >
+      <div class="flex items-center gap-4">
+        <button
+          id="sidebarToggle"
+          class="text-gray-600 hover:text-gray-900 focus:outline-none lg:hidden"
+          aria-label="Toggle sidebar"
+        >
+          <i class="fas fa-bars fa-lg"></i>
+        </button>
+        <h1 class="text-2xl font-semibold text-gray-800">Admin Panel</h1>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="relative">
+          <input
+            type="text"
+            placeholder="Search..."
+            class="border border-gray-300 rounded px-3 py-1 text-sm focus:outline-yellow-500 focus:ring-1 focus:ring-yellow-500"
+          />
+          <i
+            class="fas fa-search absolute right-2 top-1/2 -translate-y-1/2 text-gray-400"
+          ></i>
+        </div>
+        <div class="flex items-center gap-2 cursor-pointer">
+          <i class="fas fa-user-circle text-2xl text-gray-600"></i>
+          <span class="hidden sm:inline-block font-medium text-gray-700">
+            Admin
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content area -->
+    <main class="flex-1 overflow-y-auto p-6 bg-gray-50">
+      <!-- Dashboard Tab -->
+      <section id="dashboard" class="tab-content">
+        <h2 class="text-xl font-bold mb-4">Dashboard Overview</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+          <div
+            class="bg-white rounded shadow p-4 flex flex-col justify-between border-l-4 border-yellow-500"
+          >
+            <div>
+              <p class="text-gray-500 text-sm">Total Users</p>
+              <p class="text-3xl font-semibold">12,345</p>
+            </div>
+            <i class="fas fa-users text-yellow-500 text-3xl self-end"></i>
+          </div>
+          <div
+            class="bg-white rounded shadow p-4 flex flex-col justify-between border-l-4 border-green-500"
+          >
+            <div>
+              <p class="text-gray-500 text-sm">Active Bets</p>
+              <p class="text-3xl font-semibold">1,234</p>
+            </div>
+            <i class="fas fa-chart-line text-green-500 text-3xl self-end"></i>
+          </div>
+          <div
+            class="bg-white rounded shadow p-4 flex flex-col justify-between border-l-4 border-blue-500"
+          >
+            <div>
+              <p class="text-gray-500 text-sm">Total Revenue</p>
+              <p class="text-3xl font-semibold">$456,789</p>
+            </div>
+            <i class="fas fa-dollar-sign text-blue-500 text-3xl self-end"></i>
+          </div>
+          <div
+            class="bg-white rounded shadow p-4 flex flex-col justify-between border-l-4 border-red-500"
+          >
+            <div>
+              <p class="text-gray-500 text-sm">Open Support Tickets</p>
+              <p class="text-3xl font-semibold">23</p>
+            </div>
+            <i class="fas fa-headset text-red-500 text-3xl self-end"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- Users Tab -->
+      <section id="users" class="tab-content hidden">
+        <h2 class="text-xl font-bold mb-4">User Management</h2>
+        <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <input
+            type="text"
+            placeholder="Search users..."
+            class="border border-gray-300 rounded px-3 py-2 w-full sm:w-64 focus:outline-yellow-500 focus:ring-1 focus:ring-yellow-500"
+          />
+          <button
+            class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold px-4 py-2 rounded flex items-center gap-2"
+          >
+            <i class="fas fa-user-plus"></i> Add New User
+          </button>
+        </div>
+        <div class="overflow-x-auto bg-white rounded shadow">
+          <table class="min-w-full text-left text-sm">
+            <thead class="bg-gray-100">
+              <tr>
+                <th class="px-4 py-2 font-medium text-gray-700">Username</th>
+                <th class="px-4 py-2 font-medium text-gray-700">Email</th>
+                <th class="px-4 py-2 font-medium text-gray-700">Status</th>
+                <th class="px-4 py-2 font-medium text-gray-700">Role</th>
+                <th class="px-4 py-2 font-medium text-gray-700">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-gray-200 hover:bg-gray-50">
+                <td class="px-4 py-2">john_doe</td>
+                <td class="px-4 py-2">john@example.com</td>
+                <td class="px-4 py-2">
+                  <span
+                    class="inline-block px-2 py-0.5 rounded bg-green-200 text-green-800 text-xs font-semibold"
+                    >Active</span
+                  >
+                </td>
+                <td class="px-4 py-2">User</td>
+                <td class="px-4 py-2 flex gap-2">
+                  <button
+                    class="text-blue-600 hover:text-blue-800"
+                    title="Edit User"
+                  >
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button
+                    class="text-red-600 hover:text-red-800"
+                    title="Delete User"
+                  >
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr class="border-b border-gray-200 hover:bg-gray-50">
+                <td class="px-4 py-2">jane_smith</td>
+                <td class="px-4 py-2">jane@example.com</td>
+                <td class="px-4 py-2">
+                  <span
+                    class="inline-block px-2 py-0.5 rounded bg-yellow-200 text-yellow-800 text-xs font-semibold"
+                    >Pending</span
+                  >
+                </td>
+                <td class="px-4 py-2">User</td>
+                <td class="px-4 py-2 flex gap-2">
+                  <button
+                    class="text-blue-600 hover:text-blue-800"
+                    title="Edit User"
+                  >
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button
+                    class="text-red-600 hover:text-red-800"
+                    title="Delete User"
+                  >
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr class="border-b border-gray-200 hover:bg-gray-50">
+                <td class="px-4 py-2">alex_king</td>
+                <td class="px-4 py-2">alex@example.com</td>
+                <td class="px-4 py-2">
+                  <span
+                    class="inline-block px-2 py-0.5 rounded bg-red-200 text-red-800 text-xs font-semibold"
+                    >Banned</span
+                  >
+                </td>
+                <td class="px-4 py-2">Admin</td>
+                <td class="px-4 py-2 flex gap-2">
+                  <button
+                    class="text-blue-600 hover:text-blue-800"
+                    title="Edit User"
+                  >
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button
+                    class="text-red-600 hover:text-red-800"
+                    title="Delete User"
+                  >
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Games Tab -->
+      <section id="games" class="tab-content hidden">
+        <h2 class="text-xl font-bold mb-4">Game Management</h2>
+        <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <input
+            type="text"
+            placeholder="Search games..."
+            class="border border-gray-300 rounded px-3 py-2 w-full sm:w-64 focus:outline-yellow-500 focus:ring-1 focus:ring-yellow-500"
+          />
+          <button
+            class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold px-4 py-2 rounded flex items-center gap-2"
+          >
+            <i class="fas fa-plus"></i> Add New Game
+          </button>
+        </div>
+        <div class="overflow-x-auto bg-white rounded shadow">
+          <table class="min-w-full text-left text-sm">
+            <thead class="bg-gray-100">
+              <tr>
+                <th class="px-4 py-2 font-medium text-gray-700">Game Name</th>
+                <th class="px-4 py-2 font-medium text-gray-700">Category</th>
+                <th class="px-4 py-2 font-medium text-gray-700">Status</th>
+                <th class="px-4 py-2 font-medium text-gray-700">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-gray-200 hover:bg-gray-50">
+                <td class="px-4 py-2">Cricket</td>
+                <td class="px-4 py-2">Sports</td>
+                <td class="px-4 py-2">
+                  <span
+                    class="inline-block px-2 py-0.5 rounded bg-green-200 text-green-800 text-xs font-semibold"
+                    >Active</span
+                  >
+                </td>
+                <td class="px-4 py-2 flex gap-2">
+                  <button
+                    class="text-blue-600 hover:text-blue-800"
+                    title="Edit Game"
+                  >
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button
+                    class="text-red-600 hover:text-red-800"
+                    title="Delete Game"
+                  >
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr class="border-b border-gray-200 hover:bg-gray-50">
+                <td class="px-4 py-2">Soccer</td>
+                <td class="px-4 py-2">Sports</td>
+                <td class="px-4 py-2">
+                  <span
+                    class="inline-block px-2 py-0.5 rounded bg-green-200 text-green-800 text-xs font-semibold"
+                    >Active</span
+                  >
+                </td>
+                <td class="px-4 py-2 flex gap-2">
+                  <button
+                    class="text-blue-600 hover:text-blue-800"
+                    title="Edit Game"
+                  >
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button
+                    class="text-red-600 hover:text-red-800"
+                    title="Delete Game"
+                  >
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr class="border-b border-gray-200 hover:bg-gray-50">
+                <td class="px-4 py-2">Casino</td>
+                <td class="px-4 py-2">Casino</td>
+                <td class="px-4 py-2">
+                  <span
+                    class="inline-block px-2 py-0.5 rounded bg-yellow-200 text-yellow-800 text-xs font-semibold"
+                    >Maintenance</span
+                  >
+                </td>
+                <td class="px-4 py-2 flex gap-2">
+                  <button
+                    class="text-blue-600 hover:text-blue-800"
+                    title="Edit Game"
+                  >
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button
+                    class="text-red-600 hover:text-red-800"
+                    title="Delete Game"
+                  >
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Bets & Analytics Tab -->
+      <section id="bets" class="tab-content hidden">
+        <h2 class="text-xl font-bold mb-4">Bets & Analytics</h2>
+        <div class="bg-white rounded shadow p-6">
+          <h3 class="text-lg font-semibold mb-4">Betting Statistics</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="border rounded p-4">
+              <p class="text-gray-600 font-semibold mb-2">Total Bets</p>
+              <p class="text-3xl font-bold text-yellow-500">15,678</p>
+            </div>
+            <div class="border rounded p-4">
+              <p class="text-gray-600 font-semibold mb-2">Winning Bets</p>
+              <p class="text-3xl font-bold text-green-500">9,345</p>
+            </div>
+            <div class="border rounded p-4">
+              <p class="text-gray-600 font-semibold mb-2">Losing Bets</p>
+              <p class="text-3xl font-bold text-red-500">6,333</p>
+            </div>
+          </div>
+          <div class="mt-6">
+            <h4 class="font-semibold mb-2">Recent Bets Chart</h4>
+            <canvas id="betsChart" class="w-full h-48 bg-gray-100 rounded"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Payment Methods Tab -->
+      <section id="payments" class="tab-content hidden">
+        <h2 class="text-xl font-bold mb-4">Payment Methods</h2>
+        <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <input
+            type="text"
+            placeholder="Search payment methods..."
+            class="border border-gray-300 rounded px-3 py-2 w-full sm:w-64 focus:outline-yellow-500 focus:ring-1 focus:ring-yellow-500"
+          />
+          <button
+            class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold px-4 py-2 rounded flex items-center gap-2"
+          >
+            <i class="fas fa-plus"></i> Add Payment Method
+          </button>
+        </div>
+        <div class="overflow-x-auto bg-white rounded shadow">
+          <table class="min-w-full text-left text-sm">
+            <thead class="bg-gray-100">
+              <tr>
+                <th class="px-4 py-2 font-medium text-gray-700">Method Name</th>
+                <th class="px-4 py-2 font-medium text-gray-700">Type</th>
+                <th class="px-4 py-2 font-medium text-gray-700">Status</th>
+                <th class="px-4 py-2 font-medium text-gray-700">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-gray-200 hover:bg-gray-50">
+                <td class="px-4 py-2">PayPal</td>
+                <td class="px-4 py-2">Online</td>
+                <td class="px-4 py-2">
+                  <span
+                    class="inline-block px-2 py-0.5 rounded bg-green-200 text-green-800 text-xs font-semibold"
+                    >Active</span
+                  >
+                </td>
+                <td class="px-4 py-2 flex gap-2">
+                  <button
+                    class="text-blue-600 hover:text-blue-800"
+                    title="Edit Payment Method"
+                  >
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button
+                    class="text-red-600 hover:text-red-800"
+                    title="Delete Payment Method"
+                  >
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr class="border-b border-gray-200 hover:bg-gray-50">
+                <td class="px-4 py-2">Credit Card</td>
+                <td class="px-4 py-2">Card</td>
+                <td class="px-4 py-2">
+                  <span
+                    class="inline-block px-2 py-0.5 rounded bg-green-200 text-green-800 text-xs font-semibold"
+                    >Active</span
+                  >
+                </td>
+                <td class="px-4 py-2 flex gap-2">
+                  <button
+                    class="text-blue-600 hover:text-blue-800"
+                    title="Edit Payment Method"
+                  >
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button
+                    class="text-red-600 hover:text-red-800"
+                    title="Delete Payment Method"
+                  >
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr class="border-b border-gray-200 hover:bg-gray-50">
+                <td class="px-4 py-2">Bank Transfer</td>
+                <td class="px-4 py-2">Offline</td>
+                <td class="px-4 py-2">
+                  <span
+                    class="inline-block px-2 py-0.5 rounded bg-yellow-200 text-yellow-800 text-xs font-semibold"
+                    >Pending</span
+                  >
+                </td>
+                <td class="px-4 py-2 flex gap-2">
+                  <button
+                    class="text-blue-600 hover:text-blue-800"
+                    title="Edit Payment Method"
+                  >
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button
+                    class="text-red-600 hover:text-red-800"
+                    title="Delete Payment Method"
+                  >
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Agents List Tab -->
+      <section id="agents" class="tab-content hidden">
+        <h2 class="text-xl font-bold mb-4">Agents List</h2>
+        <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <input
+            type="text"
+            placeholder="Search agents..."
+            class="border border-gray-300 rounded px-3 py-2 w-full sm:w-64 focus:outline-yellow-500 focus:ring-1 focus:ring-yellow-500"
+          />
+          <button
+            class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold px-4 py-2 rounded flex items-center gap-2"
+          >
+            <i class="fas fa-user-plus"></i> Add New Agent
+          </button>
+        </div>
+        <div class="overflow-x-auto bg-white rounded shadow">
+          <table class="min-w-full text-left text-sm">
+            <thead class="bg-gray-100">
+              <tr>
+                <th class="px-4 py-2 font-medium text-gray-700">Agent Name</th>
+                <th class="px-4 py-2 font-medium text-gray-700">Email</th>
+                <th class="px-4 py-2 font-medium text-gray-700">Status</th>
+                <th class="px-4 py-2 font-medium text-gray-700">Commission</th>
+                <th class="px-4 py-2 font-medium text-gray-700">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-gray-200 hover:bg-gray-50">
+                <td class="px-4 py-2">Agent007</td>
+                <td class="px-4 py-2">agent007@example.com</td>
+                <td class="px-4 py-2">
+                  <span
+                    class="inline-block px-2 py-0.5 rounded bg-green-200 text-green-800 text-xs font-semibold"
+                    >Active</span
+                  >
+                </td>
+                <td class="px-4 py-2">10%</td>
+                <td class="px-4 py-2 flex gap-2">
+                  <button
+                    class="text-blue-600 hover:text-blue-800"
+                    title="Edit Agent"
+                  >
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button
+                    class="text-red-600 hover:text-red-800"
+                    title="Delete Agent"
+                  >
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr class="border-b border-gray-200 hover:bg-gray-50">
+                <td class="px-4 py-2">AgentSmith</td>
+                <td class="px-4 py-2">smith@example.com</td>
+                <td class="px-4 py-2">
+                  <span
+                    class="inline-block px-2 py-0.5 rounded bg-yellow-200 text-yellow-800 text-xs font-semibold"
+                    >Pending</span
+                  >
+                </td>
+                <td class="px-4 py-2">8%</td>
+                <td class="px-4 py-2 flex gap-2">
+                  <button
+                    class="text-blue-600 hover:text-blue-800"
+                    title="Edit Agent"
+                  >
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button
+                    class="text-red-600 hover:text-red-800"
+                    title="Delete Agent"
+                  >
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Risk Management Tab -->
+      <section id="risk" class="tab-content hidden">
+        <h2 class="text-xl font-bold mb-4">Risk Management</h2>
+        <div class="bg-white rounded shadow p-6 max-w-4xl">
+          <form class="space-y-6">
+            <div>
+              <label
+                for="maxBetAmount"
+                class="block text-gray-700 font-semibold mb-1"
+                >Max Bet Amount</label
+              >
+              <input
+                id="maxBetAmount"
+                type="number"
+                min="0"
+                class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-yellow-500 focus:ring-1 focus:ring-yellow-500"
+                value="1000"
+              />
+            </div>
+            <div>
+              <label
+                for="maxDailyLoss"
+                class="block text-gray-700 font-semibold mb-1"
+                >Max Daily Loss</label
+              >
+              <input
+                id="maxDailyLoss"
+                type="number"
+                min="0"
+                class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-yellow-500 focus:ring-1 focus:ring-yellow-500"
+                value="5000"
+              />
+            </div>
+            <div>
+              <label
+                for="riskAlerts"
+                class="block text-gray-700 font-semibold mb-1"
+                >Enable Risk Alerts</label
+              >
+              <input
+                id="riskAlerts"
+                type="checkbox"
+                class="mr-2 leading-tight"
+                checked
+              />
+              <span class="text-gray-600">Send alerts on suspicious activity</span>
+            </div>
+            <div>
+              <button
+                type="submit"
+                class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold px-6 py-2 rounded"
+              >
+                Save Risk Settings
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Affiliate Tab -->
+      <section id="affiliate" class="tab-content hidden">
+        <h2 class="text-xl font-bold mb-4">Affiliate Management</h2>
+        <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <input
+            type="text"
+            placeholder="Search affiliates..."
+            class="border border-gray-300 rounded px-3 py-2 w-full sm:w-64 focus:outline-yellow-500 focus:ring-1 focus:ring-yellow-500"
+          />
+          <button
+            class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold px-4 py-2 rounded flex items-center gap-2"
+          >
+            <i class="fas fa-user-plus"></i> Add Affiliate
+          </button>
+        </div>
+        <div class="overflow-x-auto bg-white rounded shadow">
+          <table class="min-w-full text-left text-sm">
+            <thead class="bg-gray-100">
+              <tr>
+                <th class="px-4 py-2 font-medium text-gray-700">Affiliate Name</th>
+                <th class="px-4 py-2 font-medium text-gray-700">Email</th>
+                <th class="px-4 py-2 font-medium text-gray-700">Status</th>
+                <th class="px-4 py-2 font-medium text-gray-700">Commission</th>
+                <th class="px-4 py-2 font-medium text-gray-700">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-gray-200 hover:bg-gray-50">
+                <td class="px-4 py-2">AffiliateOne</td>
+                <td class="px-4 py-2">aff1@example.com</td>
+                <td class="px-4 py-2">
+                  <span
+                    class="inline-block px-2 py-0.5 rounded bg-green-200 text-green-800 text-xs font-semibold"
+                    >Active</span
+                  >
+                </td>
+                <td class="px-4 py-2">12%</td>
+                <td class="px-4 py-2 flex gap-2">
+                  <button
+                    class="text-blue-600 hover:text-blue-800"
+                    title="Edit Affiliate"
+                  >
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button
+                    class="text-red-600 hover:text-red-800"
+                    title="Delete Affiliate"
+                  >
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr class="border-b border-gray-200 hover:bg-gray-50">
+                <td class="px-4 py-2">AffiliateTwo</td>
+                <td class="px-4 py-2">aff2@example.com</td>
+                <td class="px-4 py-2">
+                  <span
+                    class="inline-block px-2 py-0.5 rounded bg-yellow-200 text-yellow-800 text-xs font-semibold"
+                    >Pending</span
+                  >
+                </td>
+                <td class="px-4 py-2">10%</td>
+                <td class="px-4 py-2 flex gap-2">
+                  <button
+                    class="text-blue-600 hover:text-blue-800"
+                    title="Edit Affiliate"
+                  >
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button
+                    class="text-red-600 hover:text-red-800"
+                    title="Delete Affiliate"
+                  >
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Referral Tab -->
+      <section id="referral" class="tab-content hidden">
+        <h2 class="text-xl font-bold mb-4">Referral Program</h2>
+        <div class="bg-white rounded shadow p-6 max-w-4xl">
+          <form class="space-y-6">
+            <div>
+              <label
+                for="referralBonus"
+                class="block text-gray-700 font-semibold mb-1"
+                >Referral Bonus (%)</label
+              >
+              <input
+                id="referralBonus"
+                type="number"
+                min="0"
+                max="100"
+                class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-yellow-500 focus:ring-1 focus:ring-yellow-500"
+                value="5"
+              />
+            </div>
+            <div>
+              <label
+                for="referralDuration"
+                class="block text-gray-700 font-semibold mb-1"
+                >Referral Duration (days)</label
+              >
+              <input
+                id="referralDuration"
+                type="number"
+                min="1"
+                class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-yellow-500 focus:ring-1 focus:ring-yellow-500"
+                value="30"
+              />
+            </div>
+            <div>
+              <button
+                type="submit"
+                class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold px-6 py-2 rounded"
+              >
+                Save Referral Settings
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Promotion Builder Tab -->
+      <section id="promotion" class="tab-content hidden">
+        <h2 class="text-xl font-bold mb-4">Promotion Builder</h2>
+        <div class="bg-white rounded shadow p-6 max-w-4xl">
+          <form class="space-y-6">
+            <div>
+              <label
+                for="promoTitle"
+                class="block text-gray-700 font-semibold mb-1"
+                >Promotion Title</label
+              >
+              <input
+                id="promoTitle"
+                type="text"
+                class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-yellow-500 focus:ring-1 focus:ring-yellow-500"
+                placeholder="Enter promotion title"
+              />
+            </div>
+            <div>
+              <label
+                for="promoDescription"
+                class="block text-gray-700 font-semibold mb-1"
+                >Description</label
+              >
+              <textarea
+                id="promoDescription"
+                rows="4"
+                class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-yellow-500 focus:ring-1 focus:ring-yellow-500"
+                placeholder="Enter promotion details"
+              ></textarea>
+            </div>
+            <div>
+              <label
+                for="promoStart"
+                class="block text-gray-700 font-semibold mb-1"
+                >Start Date</label
+              >
+              <input
+                id="promoStart"
+                type="date"
+                class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-yellow-500 focus:ring-1 focus:ring-yellow-500"
+              />
+            </div>
+            <div>
+              <label
+                for="promoEnd"
+                class="block text-gray-700 font-semibold mb-1"
+                >End Date</label
+              >
+              <input
+                id="promoEnd"
+                type="date"
+                class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-yellow-500 focus:ring-1 focus:ring-yellow-500"
+              />
+            </div>
+            <div>
+              <button
+                type="submit"
+                class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold px-6 py-2 rounded"
+              >
+                Create Promotion
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Settings Tab -->
+      <section id="settings" class="tab-content hidden">
+        <h2 class="text-xl font-bold mb-4">Settings</h2>
+        <form class="bg-white rounded shadow p-6 max-w-3xl space-y-6">
+          <div>
+            <label
+              for="siteName"
+              class="block text-gray-700 font-semibold mb-1"
+              >Site Name</label
+            >
+            <input
+              id="siteName"
+              type="text"
+              class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-yellow-500 focus:ring-1 focus:ring-yellow-500"
+              value="Betbuzz365"
+            />
+          </div>
+          <div>
+            <label
+              for="timezone"
+              class="block text-gray-700 font-semibold mb-1"
+              >Timezone</label
+            >
+            <select
+              id="timezone"
+              class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-yellow-500 focus:ring-1 focus:ring-yellow-500"
+            >
+              <option>GMT+5:30</option>
+              <option>GMT+0:00</option>
+              <option>GMT-5:00</option>
+              <option>GMT+1:00</option>
+            </select>
+          </div>
+          <div>
+            <label
+              for="maintenanceMode"
+              class="block text-gray-700 font-semibold mb-1"
+              >Maintenance Mode</label
+            >
+            <input
+              id="maintenanceMode"
+              type="checkbox"
+              class="mr-2 leading-tight"
+            />
+            <span class="text-gray-600">Enable maintenance mode</span>
+          </div>
+          <div>
+            <button
+              type="submit"
+              class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold px-6 py-2 rounded"
+            >
+              Save Settings
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Support Tickets Tab -->
+      <section id="support" class="tab-content hidden">
+        <h2 class="text-xl font-bold mb-4">Support Tickets</h2>
+        <div class="overflow-x-auto bg-white rounded shadow">
+          <table class="min-w-full text-left text-sm">
+            <thead class="bg-gray-100">
+              <tr>
+                <th class="px-4 py-2 font-medium text-gray-700">Ticket ID</th>
+                <th class="px-4 py-2 font-medium text-gray-700">User</th>
+                <th class="px-4 py-2 font-medium text-gray-700">Subject</th>
+                <th class="px-4 py-2 font-medium text-gray-700">Status</th>
+                <th class="px-4 py-2 font-medium text-gray-700">Date</th>
+                <th class="px-4 py-2 font-medium text-gray-700">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-gray-200 hover:bg-gray-50">
+                <td class="px-4 py-2">#12345</td>
+                <td class="px-4 py-2">john_doe</td>
+                <td class="px-4 py-2">Payment issue</td>
+                <td class="px-4 py-2">
+                  <span
+                    class="inline-block px-2 py-0.5 rounded bg-yellow-200 text-yellow-800 text-xs font-semibold"
+                    >Open</span
+                  >
+                </td>
+                <td class="px-4 py-2">2024-05-30</td>
+                <td class="px-4 py-2 flex gap-2">
+                  <button
+                    class="text-green-600 hover:text-green-800"
+                    title="Resolve Ticket"
+                  >
+                    <i class="fas fa-check-circle"></i>
+                  </button>
+                  <button
+                    class="text-red-600 hover:text-red-800"
+                    title="Delete Ticket"
+                  >
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr class="border-b border-gray-200 hover:bg-gray-50">
+                <td class="px-4 py-2">#12346</td>
+                <td class="px-4 py-2">jane_smith</td>
+                <td class="px-4 py-2">Account locked</td>
+                <td class="px-4 py-2">
+                  <span
+                    class="inline-block px-2 py-0.5 rounded bg-green-200 text-green-800 text-xs font-semibold"
+                    >Closed</span
+                  >
+                </td>
+                <td class="px-4 py-2">2024-05-28</td>
+                <td class="px-4 py-2 flex gap-2">
+                  <button
+                    class="text-green-600 hover:text-green-800"
+                    title="Resolve Ticket"
+                    disabled
+                  >
+                    <i class="fas fa-check-circle"></i>
+                  </button>
+                  <button
+                    class="text-red-600 hover:text-red-800"
+                    title="Delete Ticket"
+                  >
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Logs Tab -->
+      <section id="logs" class="tab-content hidden">
+        <h2 class="text-xl font-bold mb-4">System Logs</h2>
+        <div class="bg-white rounded shadow p-4 max-h-[400px] overflow-y-auto font-mono text-xs text-gray-700">
+          <pre>
+[2024-06-01 10:00:00] INFO: User john_doe logged in
+[2024-06-01 10:05:23] INFO: User jane_smith placed a bet on Soccer
+[2024-06-01 10:10:45] ERROR: Payment gateway timeout for user alex_king
+[2024-06-01 10:15:12] INFO: User john_doe logged out
+[2024-06-01 10:20:30] INFO: New game "Poker" added by admin
+[2024-06-01 10:25:00] WARN: High number of failed login attempts detected
+[2024-06-01 10:30:15] INFO: Support ticket #12345 created by john_doe
+          </pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // Tab switching logic
+    const tabs = document.querySelectorAll("nav a[data-tab]");
+    const tabContents = document.querySelectorAll(".tab-content");
+
+    function activateTab(tabName) {
+      tabContents.forEach((section) => {
+        section.classList.toggle("hidden", section.id !== tabName);
+      });
+      tabs.forEach((tab) => {
+        if (tab.dataset.tab === tabName) {
+          tab.classList.add("bg-yellow-600");
+        } else {
+          tab.classList.remove("bg-yellow-600");
+        }
+      });
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", (e) => {
+        e.preventDefault();
+        activateTab(tab.dataset.tab);
+      });
+    });
+
+    // Activate default tab
+    activateTab("dashboard");
+
+    // Sidebar toggle for mobile
+    const sidebar = document.getElementById("sidebar");
+    const sidebarToggle = document.getElementById("sidebarToggle");
+    sidebarToggle.addEventListener("click", () => {
+      sidebar.classList.toggle("-translate-x-full");
+    });
+
+    // Initialize Chart.js for Bets Chart
+    const ctx = document.getElementById("betsChart").getContext("2d");
+    const betsChart = new Chart(ctx, {
+      type: "line",
+      data: {
+        labels: [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec",
+        ],
+        datasets: [
+          {
+            label: "Bets Placed",
+            data: [1200, 1900, 3000, 2500, 3200, 4000, 4500, 4200, 3800, 4600, 5000, 5200],
+            borderColor: "#fbbf24",
+            backgroundColor: "rgba(251, 191, 36, 0.3)",
+            fill: true,
+            tension: 0.3,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            labels: {
+              color: "#555",
+              font: { size: 14 },
+            },
+          },
+        },
+        scales: {
+          x: {
+            ticks: { color: "#666" },
+            grid: { display: false },
+          },
+          y: {
+            ticks: { color: "#666" },
+            grid: { color: "#eee" },
+          },
+        },
+      },
+    });
+
+    // Logout button confirmation
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      if (confirm("Are you sure you want to logout?")) {
+        // Implement logout logic here
+        alert("Logged out!");
+      }
+    });
+  </script>
+</body>
+</html>
